@@ -1,0 +1,1 @@
+<template><aside class="course-bonus-offer" aria-label="Bônus especial de matrícula"><p class="eyebrow">BÔNUS ESPECIAL</p><p class="bonus-deadline">Fechando o seu curso</p><p class="bonus-reward">Ganhe 1 aula gratuita <span>(6 horas)</span></p><p class="bonus-subject">de Manicure Híbrida <span>(Brocas + Alicate)</span></p></aside></template>

@@ -1,0 +1,14 @@
+<script setup>
+import {computed} from 'vue';
+import {specialCourses} from '../config/specialCourses';
+import CourseMethodology from './CourseMethodology.vue';
+import CourseDatesButton from './CourseDatesButton.vue';
+const props=defineProps({kind:String});const c=computed(()=>specialCourses[props.kind]);
+</script><template><article class="nail-course special-course"><header class="course-heading"><p class="eyebrow">ACADEMIA DA MANICURE</p><h1>{{c.title}}</h1></header><div v-if="kind==='f1'" class="f1-course-photo"><img src="/media/alongamento-f1.webp" alt="Unhas alongadas com francesinha vermelha e detalhes dourados" width="524" height="695" fetchpriority="high"></div>
+<section class="course-curriculum"><h2>{{c.heading}}</h2><ol class="curriculum-list"><li v-for="item in c.items" :key="item">{{item}}</li></ol></section>
+<section class="course-material-highlight"><h2>CARGA HORÁRIA</h2><p><strong>{{c.duration}}</strong></p><p>{{c.days}}</p><p><strong>Horário: 10h30 às 17h30</strong>, com uma hora de intervalo entre a aula da manhã e a aula da tarde.</p><p>Todo o material da escola será utilizado durante o curso, para a prática em sala de aula.</p></section>
+<CourseMethodology :kind="kind"/>
+<section class="course-material-highlight"><h2>MATERIAL DO CURSO</h2><p>A aluna utilizará todo o material da escola durante o período do  curso para treino em sala de aula, não precisando investir nada no primeiro momento. Os itens que as alunas deverão trazer para o curso são:</p><ol class="course-detail-list"><li>Luvas Nitrílica do seu tamanho</li><li>Máscara TNT</li><li>Touca</li><li>Avental TNT ou de tecido</li><li>Caderno e caneta para anotações</li><li>Pasta para colocar os impressos recebidos na aula</li><li>Alicate de cutícula que esteja afiado</li><li>Sua própria garrafa de água</li></ol><p class="course-material-note"><strong>OBS: Itens 1 a 4 pode ser da cor da sua preferência</strong></p></section>
+<CourseDatesButton :course="c.title"/>
+<a :href="'#/valores-e-formas-de-pagamento?curso='+ (kind==='f1'?'alongamento-f1':'esmaltacao-gel')" class="primary enrollment-button payment-access-button">Valores e formas de pagamento</a>
+<section class="course-cross-invite"><h2>{{kind==='f1'?'QUER IR ALÉM E DOMINAR 26 TÉCNICAS EM UM ÚNICO CURSO?':'QUER IR ALÉM DA ESMALTAÇÃO EM GEL?'}}</h2><p>Amplie seus atendimentos com o Alongamento Completo 26 em 1: outras técnicas de alongamento, além de banho de gel, blindagem e cristalização de unhas.</p><a href="#/curso/nail-designer" class="primary enrollment-button">Conhecer o Alongamento Completo 26 em 1 — Formação de Nail Designer</a><a v-if="kind==='gel'" href="#/alongamento-f1" class="primary enrollment-button">Conhecer a programação do Alongamento F1</a></section></article></template>
